@@ -586,7 +586,8 @@ footer .glyph {
       <p class="hero-intro">
         Mechatronics engineer working at the intersection of machine learning, industrial IoT,
         and operations research. Interested in fault-tolerant systems for smart manufacturing —
-        machines that know when they are failing, and recover gracefully.
+        machines that know when they are failing, and recover gracefully. Lately also planning
+        routes for drones that replant mangrove forests.
       </p>
       <div class="hero-links">
         <a href="mailto:rifata562@gmail.com">Email</a>
@@ -625,39 +626,46 @@ footer .glyph {
       <div>
         <div class="about-prose">
           <p>
-            I completed my B.Sc. in Mechatronics and Industrial Engineering at Chittagong
-            University of Engineering &amp; Technology. My thesis was in operations research,
-            working out where to site mobile manufacturing facilities in Bangladesh.
+            I studied Mechatronics and Industrial Engineering at Chittagong University of
+            Engineering &amp; Technology (CUET). My thesis used Fuzzy AHP and BWM to choose
+            locations for mobile manufacturing facilities in Bangladesh. Since graduating I have
+            worked as an independent researcher, together with Kazi Naimur Rahman at CUET.
           </p>
           <p>
-            What interests me now is the gap between a system that works in a paper and one
-            that works on a factory floor. A fault detector can look almost perfect on a
-            standard dataset and become close to useless once someone swaps the sensor. A
-            scheduler trained on clean readings starts making poor choices as soon as the
-            network drops a few. I build models for noisy, partly observed industrial
-            settings, and I spend most of my time on the part where they break.
+            Most of my work is about systems that have to make decisions with imperfect
+            information. I started with hardware: a portable ESP32 and Raspberry Pi device that
+            monitors EV induction motors. Then I looked at how deep learning fault detectors for
+            bearings hold up when operating conditions change, and at reinforcement learning
+            schedulers that keep a factory running when sensor data goes missing.
           </p>
           <p>
-            The most useful thing I have learned so far came from one of my own results. I
-            had a learned controller that appeared to beat a classical method by a wide
-            margin. When I went back and checked, the comparison was not fair: the classical
-            method had been set up badly, and once it was set up properly the advantage was
-            gone. I wrote that up instead. It taught me to distrust a good result until I
-            understand why the alternative lost.
+            The most useful lesson came from my control work. A learned controller seemed to beat
+            a classical LQG controller by a wide margin, but the classical one had been tuned
+            badly. Once I tuned it properly, the learned controller won in only 1 of 12 cases. I
+            wrote that up instead, and since then I don't trust a good result until I understand
+            why the alternative lost.
           </p>
           <p>
-            I am applying to PhD and Masters-by-Research programmes to carry on with this
-            work. The code and results behind my papers are public, so anyone can check them.
+            My newest paper takes this into the field. It plans routes for drones that drop
+            mangrove seeds while flying instead of stopping over every spot, and plants 15 to 32%
+            more seeds per hour than a stop-and-drop drone at two coastal sites in Bangladesh. I
+            want to keep building robots that help restore nature.
+          </p>
+          <p>
+            I am applying to PhD and Masters by Research programmes to continue this work. The
+            code and data behind my papers are public, so anyone can check them.
           </p>
         </div>
         <div class="interests">
           <span>Learning-Based Control</span>
           <span>Decision-Making Under Uncertainty</span>
           <span>State Estimation</span>
-          <span>Fault Detection &amp; Diagnostics</span>
-          <span>Robustness &amp; Domain Shift</span>
+          <span>Fault Diagnosis</span>
           <span>Industrial IoT</span>
-          <span>Smart Manufacturing</span>
+          <span>Aerial &amp; Field Robotics</span>
+          <span>Route Planning</span>
+          <span>Environmental Robotics</span>
+          <span>Reproducibility</span>
         </div>
       </div>
     </div>
@@ -727,6 +735,21 @@ footer .glyph {
         <div class="pub-authors">R. Ahmed, K. N. Rahman</div>
         <div class="pub-venue">Journal of the Franklin Institute (Elsevier)</div>
         <a class="pub-link" href="https://doi.org/10.5281/zenodo.24740635" target="_blank">Code &amp; data on Zenodo &rarr;</a>
+      </div>
+    </article>
+
+    <article class="pub">
+      <div class="pub-meta">
+        <span class="year">2026</span>
+        <span class="status">Under review</span>
+      </div>
+      <div>
+        <div class="pub-title">
+          In-Flight Release Route Planning for Precision Drone Seeding of Mangroves: A Release-Pose Generalized Travelling Salesman Problem with Minimum-Time Flight Legs
+        </div>
+        <div class="pub-authors">R. Ahmed, K. N. Rahman</div>
+        <div class="pub-venue">Computers and Electronics in Agriculture (Elsevier)</div>
+        <a class="pub-link" href="https://doi.org/10.5281/zenodo.24852751" target="_blank">Code &amp; data on Zenodo &rarr;</a>
       </div>
     </article>
 
