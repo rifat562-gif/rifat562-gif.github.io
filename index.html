@@ -1,941 +1,529 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Rifat Ahmed — Researcher in Smart Manufacturing & ML</title>
-<meta name="description" content="Rifat Ahmed — PhD applicant. Research in Smart Manufacturing, Machine Learning, Fault Detection, and Industrial IoT.">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rifat Ahmed</title>
+<meta name="claude:search" content="A futuristic, heavily animated personal research website for an engineer. It opens with a short boot-up sequence, a warp-speed starfield and a rotating 3D hologram sphere with orbiting research topics, then shows live mini simulations, filterable publications, projects, skills, a timeline, a photography gallery and a contact panel. Sci-fi HUD style in dark teal with electric cyan, hot pink and lime, like a spaceship console or cyberpunk portfolio.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600&family=Newsreader:opsz,wght@6..72,300;6..72,400;6..72,500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Sora:wght@400;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root {
-  --bg: #f4efe1;
-  --bg-soft: rgba(255, 252, 244, 0.5);
-  --ink: #1a1814;
-  --ink-2: #3a342b;
-  --mute: #8b8378;
-  --line: #d8d1bf;
-  --accent: #8a2a2a;
-  --serif-display: 'Fraunces', Georgia, serif;
-  --serif: 'Newsreader', Georgia, serif;
-  --mono: 'JetBrains Mono', ui-monospace, monospace;
-}
-
-* { margin: 0; padding: 0; box-sizing: border-box; }
-html { scroll-behavior: smooth; }
-
-body {
-  background: var(--bg);
-  color: var(--ink);
-  font-family: var(--serif);
-  font-size: 18px;
-  line-height: 1.6;
-  font-weight: 400;
-  -webkit-font-smoothing: antialiased;
-  text-rendering: optimizeLegibility;
-}
-
-/* subtle paper-grain texture */
-body::before {
-  content: '';
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 1;
-  background-image: radial-gradient(circle at 1px 1px, rgba(26,24,20,0.045) 1px, transparent 0);
-  background-size: 3px 3px;
-  opacity: 0.7;
-}
-
-.container {
-  max-width: 1100px;
-  margin: 0 auto;
-  padding: 0 2rem;
-  position: relative;
-  z-index: 2;
-}
-
-/* topbar */
-.topbar {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 1.5rem 2rem;
-  max-width: 1100px;
-  margin: 0 auto;
-  font-family: var(--mono);
-  font-size: 0.78rem;
-  text-transform: uppercase;
-  letter-spacing: 0.14em;
-  color: var(--ink-2);
-  position: relative;
-  z-index: 3;
-}
-.topbar .brand { font-weight: 500; }
-.topbar nav a {
-  color: var(--ink-2);
-  text-decoration: none;
-  margin-left: 2rem;
-  transition: color 0.2s;
-}
-.topbar nav a:hover { color: var(--accent); }
-@media (max-width: 600px) {
-  .topbar nav a { margin-left: 1rem; }
-  .topbar { padding: 1rem 1.5rem; font-size: 0.72rem; }
-}
-
-/* hero */
-.hero {
-  padding: 4rem 0 6rem;
-  border-bottom: 1px solid var(--line);
-  display: grid;
-  grid-template-columns: 1fr 320px;
-  gap: 4rem;
-  align-items: center;
-}
-.hero-content { min-width: 0; }
-@media (max-width: 800px) {
-  .hero { grid-template-columns: 1fr; gap: 2.5rem; }
-  .hero-portrait { max-width: 280px; order: -1; }
-}
-.hero-meta {
-  font-family: var(--mono);
-  font-size: 0.78rem;
-  text-transform: uppercase;
-  letter-spacing: 0.18em;
-  color: var(--mute);
-  margin-bottom: 2rem;
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-}
-.hero-meta::before {
-  content: '';
-  width: 2.5rem;
-  height: 1px;
-  background: var(--mute);
-}
-.hero h1 {
-  font-family: var(--serif-display);
-  font-weight: 300;
-  font-size: clamp(2.6rem, 7.5vw, 5.6rem);
-  line-height: 0.98;
-  letter-spacing: -0.02em;
-  margin-bottom: 2rem;
-  font-variation-settings: "opsz" 144;
-}
-.hero h1 em {
-  font-style: italic;
-  color: var(--accent);
-  font-weight: 400;
-}
-.hero-intro {
-  font-family: var(--serif);
-  font-size: 1.2rem;
-  line-height: 1.6;
-  max-width: 38rem;
-  color: var(--ink-2);
-  margin-bottom: 2.5rem;
-}
-.hero-links {
-  display: flex;
-  gap: 1.5rem;
-  flex-wrap: wrap;
-  font-family: var(--mono);
-  font-size: 0.82rem;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-}
-.hero-links a {
-  color: var(--ink);
-  text-decoration: none;
-  border-bottom: 1px solid var(--ink);
-  padding-bottom: 2px;
-  transition: color 0.2s, border-color 0.2s;
-}
-.hero-links a:hover { color: var(--accent); border-color: var(--accent); }
-
-/* photo frame: shared component for portraits + gallery photos */
-.photo-frame {
-  position: relative;
-  background: var(--bg-soft);
-  border: 1px solid var(--line);
-  overflow: hidden;
-  box-shadow: 0 8px 32px -16px rgba(26,24,20,0.18);
-}
-.photo-frame img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  position: relative;
-  z-index: 2;
-  transition: transform 0.6s ease;
-}
-.photo-frame img.missing { display: none; }
-.photo-frame.loaded .placeholder { display: none; }
-.photo-frame .placeholder {
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  padding: 1.2rem;
-  font-family: var(--mono);
-  font-size: 0.72rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--mute);
-  line-height: 1.7;
-  background:
-    repeating-linear-gradient(45deg,
-      transparent 0 14px,
-      rgba(138, 42, 42, 0.04) 14px 15px);
-}
-.photo-frame .placeholder strong {
-  display: block;
-  font-family: var(--serif-display);
-  font-style: italic;
-  font-size: 1rem;
-  text-transform: none;
-  letter-spacing: 0;
-  color: var(--accent);
-  margin-bottom: 0.6rem;
-  font-weight: 400;
-}
-
-.hero-portrait { aspect-ratio: 4 / 5; }
-
-/* sections */
-section {
-  padding: 5.5rem 0;
-  border-bottom: 1px solid var(--line);
-}
-.section-label {
-  display: flex;
-  align-items: baseline;
-  gap: 1.5rem;
-  font-family: var(--mono);
-  font-size: 0.78rem;
-  text-transform: uppercase;
-  letter-spacing: 0.18em;
-  color: var(--mute);
-  margin-bottom: 2.5rem;
-}
-.section-label .num { color: var(--accent); font-weight: 500; }
-.section-heading {
-  font-family: var(--serif-display);
-  font-weight: 400;
-  font-size: clamp(1.8rem, 4vw, 2.6rem);
-  line-height: 1.15;
-  letter-spacing: -0.01em;
-  margin-bottom: 3rem;
-  max-width: 36rem;
-}
-.section-heading em { font-style: italic; color: var(--accent); }
-
-/* two-col row */
-.row {
-  display: grid;
-  grid-template-columns: 1fr 2fr;
-  gap: 3rem;
-  align-items: start;
-}
-.row > .meta {
-  font-family: var(--mono);
-  font-size: 0.78rem;
-  text-transform: uppercase;
-  letter-spacing: 0.12em;
-  color: var(--mute);
-}
-@media (max-width: 700px) {
-  .row { grid-template-columns: 1fr; gap: 0.75rem; }
-}
-
-/* about prose + interests */
-.about-content {
-  display: grid;
-  grid-template-columns: 240px 1fr;
-  gap: 2.5rem;
-  align-items: start;
-}
-.about-content .about-portrait { aspect-ratio: 4 / 5; }
-@media (max-width: 800px) {
-  .about-content { grid-template-columns: 1fr; gap: 2rem; }
-  .about-content .about-portrait { max-width: 220px; }
-}
-.about-prose {
-  font-size: 1.1rem;
-  line-height: 1.7;
-  color: var(--ink-2);
-  max-width: 38rem;
-}
-.about-prose p + p { margin-top: 1.25rem; }
-.interests {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-  margin-top: 2.5rem;
-}
-.interests span {
-  font-family: var(--mono);
-  font-size: 0.72rem;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  padding: 0.5rem 0.9rem;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  color: var(--ink-2);
-  background: var(--bg-soft);
-}
-
-/* publications */
-.pub {
-  display: grid;
-  grid-template-columns: 1fr 3fr;
-  gap: 2rem;
-  padding: 2rem 0;
-  border-top: 1px solid var(--line);
-}
-.pub:last-of-type { border-bottom: 1px solid var(--line); }
-.pub-meta {
-  font-family: var(--mono);
-  font-size: 0.78rem;
-  color: var(--mute);
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-}
-.pub-meta .year {
-  display: block;
-  font-family: var(--serif-display);
-  font-size: 1.7rem;
-  color: var(--ink);
-  letter-spacing: 0;
-  text-transform: none;
-  margin-bottom: 0.4rem;
-  font-weight: 300;
-}
-.pub-meta .status { color: var(--accent); font-weight: 500; }
-.pub-title {
-  font-family: var(--serif);
-  font-size: 1.2rem;
-  font-weight: 500;
-  line-height: 1.4;
-  margin-bottom: 0.75rem;
-  color: var(--ink);
-}
-.pub-authors {
-  font-size: 0.95rem;
-  color: var(--ink-2);
-  margin-bottom: 0.6rem;
-  font-style: italic;
-}
-.pub-venue {
-  font-family: var(--mono);
-  font-size: 0.76rem;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--mute);
-  margin-bottom: 0.85rem;
-}
-.pub-link {
-  font-family: var(--mono);
-  font-size: 0.76rem;
-  color: var(--accent);
-  text-decoration: none;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-  border-bottom: 1px solid var(--accent);
-  padding-bottom: 2px;
-  transition: color 0.2s, border-color 0.2s;
-}
-.pub-link:hover { color: var(--ink); border-color: var(--ink); }
-@media (max-width: 700px) {
-  .pub { grid-template-columns: 1fr; gap: 1rem; }
-}
-
-/* projects */
-.projects { display: grid; gap: 1.5rem; }
-.project {
-  display: grid;
-  grid-template-columns: 5rem 1fr auto;
-  gap: 2rem;
-  padding: 2rem;
-  border: 1px solid var(--line);
-  background: var(--bg-soft);
-  align-items: start;
-  transition: background 0.3s, border-color 0.3s;
-}
-.project:hover { background: rgba(255,252,244,0.85); border-color: var(--ink-2); }
-.project-num {
-  font-family: var(--serif-display);
-  font-size: 2.4rem;
-  font-weight: 300;
-  color: var(--accent);
-  font-style: italic;
-  font-variation-settings: "opsz" 144;
-  line-height: 1;
-}
-.project h3 {
-  font-family: var(--serif-display);
-  font-size: 1.3rem;
-  font-weight: 500;
-  line-height: 1.25;
-  margin-bottom: 0.7rem;
-}
-.project p {
-  font-size: 1rem;
-  color: var(--ink-2);
-  line-height: 1.6;
-  margin-bottom: 1rem;
-}
-.project-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; }
-.project-tags span {
-  font-family: var(--mono);
-  font-size: 0.7rem;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--mute);
-}
-.project-tags span + span::before {
-  content: '/';
-  margin-right: 0.5rem;
-  color: var(--line);
-}
-.project-link {
-  font-family: var(--mono);
-  font-size: 0.76rem;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-  color: var(--ink);
-  text-decoration: none;
-  border-bottom: 1px solid var(--ink);
-  padding-bottom: 2px;
-  align-self: start;
-  white-space: nowrap;
-  transition: color 0.2s, border-color 0.2s;
-}
-.project-link:hover { color: var(--accent); border-color: var(--accent); }
-@media (max-width: 700px) {
-  .project { grid-template-columns: 1fr; gap: 1rem; padding: 1.5rem; }
-  .project-num { font-size: 2rem; }
-}
-
-/* photography gallery */
-.photo-intro {
-  font-size: 1.1rem;
-  line-height: 1.7;
-  color: var(--ink-2);
-  max-width: 38rem;
-  margin-bottom: 3rem;
-}
-.gallery {
-  display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  gap: 0.9rem;
-}
-.gallery .photo-frame {
-  aspect-ratio: 3 / 2;
-  cursor: zoom-in;
-}
-.gallery .photo-frame:hover img { transform: scale(1.04); }
-@media (max-width: 1000px) {
-  .gallery { grid-template-columns: repeat(4, 1fr); }
-}
-@media (max-width: 800px) {
-  .gallery { grid-template-columns: repeat(3, 1fr); }
-}
-@media (max-width: 560px) {
-  .gallery { grid-template-columns: repeat(2, 1fr); gap: 0.75rem; }
-}
-
-/* lightbox */
-.lightbox {
-  position: fixed;
-  inset: 0;
-  background: rgba(20, 18, 14, 0.92);
-  display: none;
-  align-items: center;
-  justify-content: center;
-  z-index: 100;
-  padding: 2rem;
-  cursor: zoom-out;
-  backdrop-filter: blur(4px);
-}
-.lightbox.open { display: flex; }
-.lightbox img {
-  max-width: 100%;
-  max-height: 100%;
-  object-fit: contain;
-  box-shadow: 0 20px 80px -20px rgba(0,0,0,0.5);
-}
-.lightbox-close {
-  position: absolute;
-  top: 1.5rem;
-  right: 1.5rem;
-  font-family: var(--mono);
-  font-size: 0.78rem;
-  text-transform: uppercase;
-  letter-spacing: 0.12em;
-  color: rgba(255,255,255,0.75);
-  cursor: pointer;
-  background: none;
-  border: 1px solid rgba(255,255,255,0.3);
-  padding: 0.5rem 1rem;
-  transition: color 0.2s, border-color 0.2s;
-}
-.lightbox-close:hover { color: white; border-color: white; }
-
-/* education */
-.edu-block { padding: 2rem 0; border-top: 1px solid var(--line); }
-.edu-block:last-of-type { border-bottom: 1px solid var(--line); }
-.edu-block h3 {
-  font-family: var(--serif-display);
-  font-size: 1.35rem;
-  font-weight: 500;
-  margin-bottom: 0.5rem;
-}
-.edu-block .school { font-style: italic; color: var(--ink-2); margin-bottom: 0.5rem; }
-.edu-block .thesis { margin-top: 1rem; font-size: 0.98rem; color: var(--ink-2); }
-.edu-block .thesis strong { color: var(--ink); font-weight: 500; }
-
-/* contact */
-.contact-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 2rem;
-  margin-top: 1rem;
-}
-.contact-card { border-top: 1px solid var(--line); padding-top: 1.4rem; }
-.contact-card .label {
-  font-family: var(--mono);
-  font-size: 0.74rem;
-  text-transform: uppercase;
-  letter-spacing: 0.12em;
-  color: var(--mute);
-  margin-bottom: 0.7rem;
-}
-.contact-card a, .contact-card .value {
-  font-family: var(--serif);
-  font-size: 1.1rem;
-  color: var(--ink);
-  text-decoration: none;
-  border-bottom: 1px solid transparent;
-  transition: border-color 0.2s, color 0.2s;
-  word-break: break-word;
-}
-.contact-card a:hover { color: var(--accent); border-color: var(--accent); }
-
-/* footer */
-footer {
-  padding: 3rem 2rem 4rem;
-  text-align: center;
-  font-family: var(--mono);
-  font-size: 0.74rem;
-  text-transform: uppercase;
-  letter-spacing: 0.12em;
-  color: var(--mute);
-  position: relative;
-  z-index: 2;
-}
-footer .glyph {
-  font-family: var(--serif-display);
-  font-size: 1.4rem;
-  font-style: italic;
-  color: var(--accent);
-  text-transform: none;
-  letter-spacing: 0;
-  display: block;
-  margin-bottom: 0.6rem;
-}
-
-/* reveal on scroll */
-.reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.9s ease, transform 0.9s ease; }
-.reveal.in { opacity: 1; transform: none; }
-
-@media (prefers-reduced-motion: reduce) {
-  .reveal { opacity: 1; transform: none; transition: none; }
-  html { scroll-behavior: auto; }
-}
+:root{color-scheme:dark;--bg:#03121a;--bg2:#061c26;--panel:#0a2530b8;--line:#1b4b57;--ink:#e8fdff;--mute:#9ac3c9;--cy:#2ef2ff;--pk:#ff3d8b;--lm:#b6ff3b;--mx:50vw;--my:30vh}
+:root[data-theme=light]{color-scheme:dark}
+@property --a{syntax:'<angle>';inherits:false;initial-value:0deg}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Sora,Inter,sans-serif;line-height:1.08;margin:0}
+h2{font-size:clamp(32px,4.6vw,50px);letter-spacing:-.02em}
+a{color:var(--cy)}
+.band{position:relative;padding-block:clamp(48px,7vw,100px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin-inline:auto}
+.lede{color:var(--mute);max-width:62ch;margin:.8em 0 0}
+.k{font:700 13px Orbitron,sans-serif;color:var(--cy);letter-spacing:.06em}
+.btn{position:relative;display:inline-flex;align-items:center;gap:.5em;min-height:46px;padding:0 22px;border-radius:12px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:600 15px Inter,sans-serif;text-decoration:none;cursor:pointer;transition:border-color .2s,box-shadow .2s,transform .15s}
+.btn:hover{border-color:var(--cy);box-shadow:0 0 28px #2ef2ff55,inset 0 0 18px #2ef2ff22}
+.btn.hot{background:linear-gradient(90deg,var(--cy),var(--pk));color:#02121a;border:0}
+:focus-visible{outline:2px solid var(--pk);outline-offset:3px}
+#bg{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+main,nav,footer{position:relative;z-index:1}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
+<canvas id="bg" aria-hidden="true"></canvas>
 
-<header class="topbar">
-  <span class="brand">Rifat Ahmed</span>
-  <nav>
-    <a href="#about">About</a>
-    <a href="#publications">Papers</a>
-    <a href="#projects">Projects</a>
-    <a href="#photography">Photography</a>
-    <a href="#contact">Contact</a>
-  </nav>
+<style>
+#boot{position:fixed;inset:0;z-index:50;background:var(--bg);display:grid;place-items:center;transition:opacity .6s,visibility .6s;cursor:pointer}
+#boot.off{opacity:0;visibility:hidden}
+#boot pre{font:500 clamp(13px,1.6vw,16px)/1.8 Orbitron,monospace;color:var(--cy);margin:0;padding:24px;min-width:min(520px,90vw);white-space:pre-wrap}
+#boot pre b{color:var(--lm);font-weight:500}
+#boot .meter{height:3px;background:var(--line);margin:14px 24px 0;border-radius:3px;overflow:hidden}
+#boot .meter i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--cy),var(--pk));transition:width .2s}
+#cur{position:fixed;left:0;top:0;width:34px;height:34px;margin:-17px 0 0 -17px;border:1.5px solid var(--cy);border-radius:50%;pointer-events:none;z-index:60;transition:width .2s,height .2s,margin .2s,border-color .2s;display:none}
+#cur.big{width:60px;height:60px;margin:-30px 0 0 -30px;border-color:var(--pk)}
+#dot{position:fixed;left:0;top:0;width:6px;height:6px;margin:-3px 0 0 -3px;background:var(--pk);border-radius:50%;pointer-events:none;z-index:60;display:none}
+@media (pointer:fine){#cur,#dot{display:block}}
+#bar{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--cy),var(--pk),var(--lm));z-index:30;box-shadow:0 0 12px var(--cy)}
+nav{position:sticky;top:0;z-index:20;backdrop-filter:blur(14px);background:#03121acc;border-bottom:1px solid var(--line)}
+nav .in{display:flex;align-items:center;gap:16px;padding:10px max(5vw,16px)}
+.logo{font:900 17px Orbitron,sans-serif;color:var(--ink);text-decoration:none;display:flex;align-items:center;gap:10px;flex:none;letter-spacing:.04em}
+.logo i{width:28px;height:28px;border:2px solid var(--cy);transform:rotate(45deg);display:grid;place-items:center;animation:spin 6s linear infinite}
+.logo i::after{content:"";width:10px;height:10px;background:var(--pk);box-shadow:0 0 12px var(--pk)}
+@keyframes spin{to{transform:rotate(405deg)}}
+#clock{font:500 13px Orbitron,sans-serif;color:var(--lm);flex:none}
+.links{display:flex;gap:2px;overflow-x:auto;margin-left:auto;scrollbar-width:none}
+.links a{flex:none;color:var(--mute);text-decoration:none;padding:10px 12px;border-radius:8px;font-weight:500;font-size:15px;position:relative}
+.links a::after{content:"";position:absolute;left:12px;right:12px;bottom:4px;height:2px;background:var(--cy);transform:scaleX(0);transition:transform .3s;box-shadow:0 0 8px var(--cy)}
+.links a:hover,.links a.on{color:var(--ink)}
+.links a:hover::after,.links a.on::after{transform:scaleX(1)}
+@media(max-width:600px){#clock{display:none}}
+</style>
+<div id="boot" aria-hidden="true"><div><pre id="bootTxt"></pre><div class="meter"><i id="bootBar"></i></div></div></div>
+<div id="cur"></div><div id="dot"></div>
+<div id="bar"></div>
+<nav><div class="in">
+  <a class="logo" href="#top"><i></i>RIFAT.AHMED</a>
+  <span id="clock">DHK 00:00:00</span>
+  <div class="links" id="links">
+    <a href="#research">Research</a><a href="#papers">Publications</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#about">About</a><a href="#photos">Photography</a><a href="#contact">Contact</a>
+  </div>
+</div></nav>
+
+<main>
+<style>
+#top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,3vw,48px);align-items:center;min-height:calc(100vh - 62px);max-width:1340px;margin-inline:auto}
+.who{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.av{position:relative;width:64px;height:64px;border-radius:50%;padding:3px;background:conic-gradient(from var(--a),var(--cy),var(--pk),var(--lm),var(--cy));animation:rot 4s linear infinite;flex:none}
+.av img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block;border:2px solid var(--bg)}
+@keyframes rot{to{--a:360deg}}
+.tag{display:inline-flex;align-items:center;gap:10px;font:500 12.5px Orbitron,sans-serif;color:var(--lm);border:1px solid #b6ff3b55;border-radius:6px;padding:8px 14px;background:#b6ff3b10;letter-spacing:.04em}
+.tag b{width:8px;height:8px;border-radius:50%;background:var(--lm);box-shadow:0 0 12px var(--lm);animation:pulse 1.4s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.3}}
+.name{position:relative;font:900 clamp(48px,8vw,104px)/.95 Orbitron,sans-serif;letter-spacing:.01em;margin:22px 0 18px;color:var(--ink);text-shadow:0 0 30px #2ef2ff66}
+.name::before,.name::after{content:attr(data-t);position:absolute;inset:0;pointer-events:none}
+.name::before{color:var(--pk);animation:g1 4.5s infinite steps(1);clip-path:inset(0 0 100% 0)}
+.name::after{color:var(--cy);animation:g2 4.5s infinite steps(1);clip-path:inset(0 0 100% 0)}
+@keyframes g1{0%,86%,100%{clip-path:inset(0 0 100% 0);transform:none}88%{clip-path:inset(12% 0 60% 0);transform:translate(-6px,2px)}90%{clip-path:inset(55% 0 20% 0);transform:translate(5px,-2px)}92%{clip-path:inset(30% 0 45% 0);transform:translate(-3px,0)}}
+@keyframes g2{0%,86%,100%{clip-path:inset(0 0 100% 0);transform:none}89%{clip-path:inset(65% 0 8% 0);transform:translate(6px,0)}91%{clip-path:inset(5% 0 75% 0);transform:translate(-5px,2px)}93%{clip-path:inset(40% 0 35% 0);transform:translate(4px,-1px)}}
+.role{font:600 clamp(19px,2.2vw,26px) Sora,sans-serif;min-height:2.5em}
+#role{color:var(--cy);text-shadow:0 0 18px #2ef2ff88}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.holo{position:relative;aspect-ratio:1/1;width:100%;max-height:82vh}
+.holo canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;cursor:grab}
+.holo .hint{position:absolute;bottom:4px;width:100%;text-align:center;font:500 12px Orbitron,sans-serif;color:var(--mute);margin:0;letter-spacing:.05em}
+.hud{position:absolute;inset:4%;pointer-events:none}
+.hud i{position:absolute;width:26px;height:26px;border:2px solid var(--cy);opacity:.7}
+.hud i:nth-child(1){left:0;top:0;border-right:0;border-bottom:0}.hud i:nth-child(2){right:0;top:0;border-left:0;border-bottom:0}.hud i:nth-child(3){left:0;bottom:0;border-right:0;border-top:0}.hud i:nth-child(4){right:0;bottom:0;border-left:0;border-top:0}
+@media(max-width:880px){#top{grid-template-columns:1fr;min-height:0}.holo{max-width:560px;margin-inline:auto}}
+</style>
+<header class="band" id="top">
+  <div>
+    <div class="who"><span class="av"><img src="about-photo.jpg" alt="Rifat Ahmed" width="64" height="64"></span><span class="tag"><b></b>ONLINE · OPEN TO PHD POSITIONS</span></div>
+    <h1 class="name" data-t="RIFAT AHMED">RIFAT AHMED</h1>
+    <div class="role">I work on <span id="role">learning-based control</span></div>
+    <p class="lede">Mechatronics and Industrial Engineering graduate from CUET, Bangladesh, now an independent researcher. I study how machines make good decisions when their feedback is noisy, delayed or broken, and I care about fair comparisons and results other people can reproduce.</p>
+    <div class="cta">
+      <a class="btn hot mag" href="#papers">See my papers</a>
+      <a class="btn mag" href="https://github.com/rifat562-gif">GitHub</a>
+      <a class="btn mag" href="cv.pdf">Download CV</a>
+      <a class="btn mag" href="https://www.linkedin.com/in/rifat-ahmed-5b2a33321">LinkedIn</a>
+    </div>
+  </div>
+  <div class="holo" id="holo">
+    <canvas id="hc" aria-label="Rotating hologram sphere with rings of research topics orbiting it: control, estimation, fault diagnosis, industrial IoT, drone routing and environmental robotics"></canvas>
+    <div class="hud"><i></i><i></i><i></i><i></i></div>
+    <p class="hint">DRAG TO SPIN THE HOLOGRAM</p>
+  </div>
 </header>
 
-<main class="container">
+<style>
+.mq{overflow:hidden;border-block:1px solid var(--line);background:#06202acc;padding:14px 0;display:grid;gap:10px}
+.mq div{display:flex;gap:14px;width:max-content;animation:mq 38s linear infinite}
+.mq div.r{animation-direction:reverse;animation-duration:46s}
+.mq span{font:600 clamp(15px,1.6vw,19px) Sora,sans-serif;white-space:nowrap;color:var(--mute)}
+.mq span:nth-child(3n+1){color:var(--cy)}.mq span:nth-child(3n+2){color:var(--ink)}
+.mq em{color:var(--pk);font-style:normal}
+@keyframes mq{to{transform:translateX(-50%)}}
+</style>
+<div class="mq" aria-label="Research interests"><div id="mq1"></div><div class="r" id="mq2"></div></div>
 
-  <!-- HERO -->
-  <section class="hero" id="top">
-    <div class="hero-content">
-      <div class="hero-meta">PhD &nbsp;&amp;&nbsp; Masters by Research Applicant</div>
-      <h1>Rifat Ahmed,<br>building <em>resilient</em><br>intelligent systems.</h1>
-      <p class="hero-intro">
-        Mechatronics engineer working at the intersection of machine learning, industrial IoT,
-        and operations research. Interested in fault-tolerant systems for smart manufacturing —
-        machines that know when they are failing, and recover gracefully. Lately also planning
-        routes for drones that replant mangrove forests.
-      </p>
-      <div class="hero-links">
-        <a href="mailto:rifata562@gmail.com">Email</a>
-        <a href="cv.pdf" target="_blank">CV (PDF)</a>
-        <a href="https://orcid.org/0009-0000-2430-7400" target="_blank">ORCID</a>
-        <a href="https://github.com/rifat562-gif" target="_blank">GitHub</a>
-        <a href="https://www.linkedin.com/in/rifat-ahmed-5b2a33321" target="_blank">LinkedIn</a>
-      </div>
+<style>
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;max-width:1240px;margin-inline:auto}
+.st{position:relative;padding:24px 20px;background:var(--panel);border:1px solid var(--line);clip-path:polygon(0 0,calc(100% - 18px) 0,100% 18px,100% 100%,18px 100%,0 calc(100% - 18px))}
+.st strong{display:block;font:900 clamp(34px,4.6vw,54px)/1 Orbitron,sans-serif;color:var(--cy);text-shadow:0 0 20px #2ef2ff77}
+.st:nth-child(2) strong{color:var(--pk);text-shadow:0 0 20px #ff3d8b77}.st:nth-child(3) strong{color:var(--lm);text-shadow:0 0 20px #b6ff3b66}
+.st span{color:var(--mute);font-size:15px;display:block;margin-top:10px}
+.st::after{content:"";position:absolute;left:0;right:0;height:40%;top:-40%;background:linear-gradient(transparent,#2ef2ff18,transparent);animation:scan 3.6s linear infinite}
+.st:nth-child(2)::after{animation-delay:.9s}.st:nth-child(3)::after{animation-delay:1.8s}.st:nth-child(4)::after{animation-delay:2.7s}
+@keyframes scan{to{top:140%}}
+@media(max-width:760px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="band" aria-label="Key numbers" style="padding-block:clamp(32px,4vw,56px)">
+  <div class="stats">
+    <div class="st"><strong data-n="6">6</strong><span>research papers, 3 presented and 3 under review</span></div>
+    <div class="st"><strong data-n="3">3</strong><span>talks at IEEE conferences in Bangladesh</span></div>
+    <div class="st"><strong data-n="448">448</strong><span>classical baselines tuned to test learned controllers fairly</span></div>
+    <div class="st"><strong data-n="1.32" data-d="2">1.32</strong><span>times more seeds per hour from in-flight drone release</span></div>
+  </div>
+</section>
+
+<style>
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:36px}
+.card{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:18px;padding:24px;background:radial-gradient(400px circle at var(--x,50%) var(--y,0%),color-mix(in srgb,var(--c,var(--cy)) 18%,transparent),transparent 70%),var(--panel);transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .25s,border-color .25s,box-shadow .25s}
+.card:hover{border-color:var(--c,var(--cy));box-shadow:0 0 40px -10px var(--c,var(--cy))}
+.card::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;background:linear-gradient(100deg,transparent,#ffffff14,transparent);transform:skewX(-20deg);transition:left .7s;pointer-events:none}
+.card:hover::after{left:130%}
+.card h3{font-size:22px;margin:16px 0 10px}
+.card p{margin:0;color:var(--mute)}
+.lab{display:block;width:100%;height:170px;border-radius:12px;background:#02101699;border:1px solid var(--line)}
+.lab-k{display:flex;justify-content:space-between;align-items:baseline;margin-top:16px}
+.lab-k strong{font:900 30px/1 Orbitron,sans-serif;color:var(--c)}
+.lab-k small{color:var(--mute);font-size:13.5px;text-align:right;max-width:60%}
+@media(max-width:940px){.grid3{grid-template-columns:1fr}}
+</style>
+<section class="band" id="research"><div class="wrap">
+  <span class="k">// RESEARCH</span>
+  <h2 class="scr">Live from the lab</h2>
+  <p class="lede">My work asks one question in different settings: when the signal is imperfect, what is the honest way to decide, control and compare? Each card runs a small live sketch of the idea. I work with Kazi Naimur Rahman, Assistant Professor in MIE at CUET.</p>
+  <div class="grid3">
+    <article class="card" style="--c:var(--cy)"><canvas class="lab" id="lab1" aria-label="A noisy signal with dropouts and a smooth filtered estimate tracking it"></canvas><div class="lab-k"><strong>448</strong><small>tuned LQG and Kalman baselines</small></div><h3>Fair tests for learned control</h3><p>I benchmarked PPO and SAC controllers under packet loss, delay and noise. How much the classical baseline was tuned decided which side looked better.</p></article>
+    <article class="card" style="--c:var(--lm)"><canvas class="lab" id="lab2" aria-label="A drone flying a route over planting points and releasing seeds without stopping"></canvas><div class="lab-k"><strong>1.32×</strong><small>more seeds per hour, at best</small></div><h3>Drones that plant mangroves</h3><p>I planned in-flight seed release as a generalized travelling salesman problem, giving 1.15 to 1.32 times more seeds per hour than stop-and-drop.</p></article>
+    <article class="card" style="--c:var(--pk)"><canvas class="lab" id="lab3" aria-label="A bearing vibration signal and its frequency spectrum with a fault peak standing out"></canvas><div class="lab-k"><strong>2</strong><small>papers at IEEE PEEIACON 2026</small></div><h3>Faults and factory scheduling</h3><p>Robust bearing fault detection with deep learning, and fault-tolerant reinforcement learning for IoT-driven scheduling in smart factories.</p></article>
+  </div>
+</div></section>
+
+<style>
+#papers{background:linear-gradient(#061c26cc,#061c26cc)}
+.filters{display:flex;flex-wrap:wrap;gap:10px;margin:28px 0 22px}
+.filters button{min-height:44px;padding:0 18px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:600 15px Inter,sans-serif;cursor:pointer;transition:box-shadow .2s}
+.filters button[aria-pressed=true]{background:linear-gradient(90deg,var(--cy),var(--pk));color:#02121a;border-color:transparent;box-shadow:0 0 24px #2ef2ff55}
+#pubs{display:grid;gap:14px}
+.pub{position:relative;display:grid;grid-template-columns:130px minmax(0,1fr);gap:18px;padding:20px 22px;border-radius:14px;background:var(--panel);border:1px solid transparent;background-clip:padding-box;animation:in .5s both}
+.pub::before{content:"";position:absolute;inset:-1px;border-radius:15px;padding:1px;background:conic-gradient(from var(--a),var(--line),var(--line) 60%,var(--cy) 75%,var(--pk) 85%,var(--line));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:rot 5s linear infinite;pointer-events:none}
+@keyframes rot{to{--a:360deg}}
+@keyframes in{from{opacity:0;transform:translateY(14px)}}
+.pub .s{font:700 11.5px Orbitron,sans-serif;padding:7px 8px;border-radius:6px;height:max-content;text-align:center;letter-spacing:.04em}
+.pub .s.p{background:#b6ff3b1c;color:var(--lm);box-shadow:inset 0 0 0 1px #b6ff3b55}
+.pub .s.r{background:#ff3d8b1c;color:var(--pk);box-shadow:inset 0 0 0 1px #ff3d8b55}
+.pub h3{font:600 clamp(17px,1.8vw,20px)/1.35 Sora,sans-serif}
+.pub p{margin:6px 0 0;color:var(--mute);font-size:15px}
+.pub a{font-weight:600;text-decoration:none;white-space:nowrap}
+@media(max-width:600px){.pub{grid-template-columns:1fr;gap:10px}.pub .s{width:max-content}}
+</style>
+<section class="band" id="papers"><div class="wrap">
+  <span class="k">// PUBLICATIONS</span>
+  <h2 class="scr">Papers and preprints</h2>
+  <div class="filters" role="group" aria-label="Filter publications">
+    <button id="f-all" data-f="all" aria-pressed="true">All 6</button>
+    <button id="f-p" data-f="p" aria-pressed="false">Published and presented</button>
+    <button id="f-r" data-f="r" aria-pressed="false">Under review</button>
+  </div>
+  <div id="pubs"></div>
+</div></section>
+
+<style>
+.proj .ic{width:58px;height:58px;border-radius:14px;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 16%,transparent);box-shadow:0 0 24px -6px var(--c)}
+.proj .ic svg{width:32px;height:32px;stroke:var(--c);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.proj .ic svg .sp{animation:spin2 4s linear infinite;transform-origin:12px 12px}
+@keyframes spin2{to{transform:rotate(360deg)}}
+.proj a{display:inline-block;margin-top:18px;font-weight:600;text-decoration:none}
+</style>
+<section class="band" id="projects"><div class="wrap">
+  <span class="k">// BUILDS</span>
+  <h2 class="scr">Things I have built</h2>
+  <p class="lede">Hands-on projects from robotics to data pipelines and web apps.</p>
+  <div class="grid3" id="projs"></div>
+</div></section>
+
+<style>
+#skills{background:linear-gradient(#061c26cc,#061c26cc)}
+.sk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:32px}
+.sk .card h3{margin-top:0;font-size:19px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chip{border:1px solid var(--line);border-radius:8px;padding:6px 12px;font-size:13.5px;background:#02101688;transition:border-color .2s,color .2s,box-shadow .2s}
+.chip.lit,.chip:hover{border-color:var(--c,var(--cy));color:var(--c,var(--cy));box-shadow:0 0 16px -4px var(--c,var(--cy))}
+@media(max-width:760px){.sk{grid-template-columns:1fr}}
+</style>
+<section class="band" id="skills"><div class="wrap">
+  <span class="k">// TOOLBOX</span>
+  <h2 class="scr">Skills and tools</h2>
+  <p class="lede">I enjoy picking up new tools when a problem needs them, which is how this list grew across control, learning, drones and hardware.</p>
+  <div class="sk" id="sk"></div>
+</div></section>
+
+<style>
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);margin-top:32px;align-items:start}
+.tl{list-style:none;margin:0;padding:0;position:relative}
+.tl::before{content:"";position:absolute;left:6px;top:6px;bottom:0;width:2px;background:var(--line)}
+.tl::after{content:"";position:absolute;left:6px;top:6px;width:2px;height:var(--fill,0%);background:linear-gradient(var(--cy),var(--pk));box-shadow:0 0 12px var(--cy)}
+.tl li{position:relative;padding:0 0 26px 34px}
+.tl li::before{content:"";position:absolute;left:0;top:6px;width:14px;height:14px;transform:rotate(45deg);background:var(--bg);border:2px solid var(--c,var(--cy));box-shadow:0 0 14px var(--c,var(--cy));z-index:1}
+.tl h3{font-size:18px}
+.tl time{font:600 12.5px Orbitron,sans-serif;color:var(--c,var(--cy))}
+.tl p{margin:6px 0 0;color:var(--mute);font-size:15px}
+.pf{position:relative;margin:0 0 20px;border-radius:18px;overflow:hidden;border:1px solid var(--line);aspect-ratio:4/4.2;box-shadow:0 0 50px -16px var(--cy)}
+.pf img{width:100%;height:100%;object-fit:cover;object-position:50% 20%;display:block;filter:saturate(1.1) contrast(1.05)}
+.pf::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(transparent 0 3px,#2ef2ff0d 3px 4px),linear-gradient(transparent 55%,#03121add);pointer-events:none}
+.pf .sl{position:absolute;left:0;right:0;height:22%;top:-22%;background:linear-gradient(transparent,#2ef2ff30,transparent);animation:scan 4s linear infinite;z-index:1}
+.pf .hud{position:absolute;inset:12px;pointer-events:none;z-index:2}
+.pf figcaption{position:absolute;left:18px;bottom:14px;z-index:2;font:700 12.5px Orbitron,sans-serif;color:var(--cy);letter-spacing:.06em}
+.gpa{display:flex;flex-wrap:wrap;gap:26px;margin:20px 0}
+.gpa strong{font:900 32px/1 Orbitron,sans-serif;color:var(--cy);display:block}
+.gpa span{font-size:14px;color:var(--mute)}
+.edu{font-size:15px;color:var(--mute);margin:10px 0 0!important}.edu b{color:var(--ink)}
+@media(max-width:840px){.two{grid-template-columns:1fr}}
+</style>
+<section class="band" id="about"><div class="wrap">
+  <span class="k">// TIMELINE</span>
+  <h2 class="scr">Education and beyond</h2>
+  <div class="two">
+    <div>
+    <figure class="pf"><img src="hero-photo.jpg" alt="Rifat Ahmed" width="1014" height="1249" loading="lazy"><i class="sl"></i><span class="hud"><i></i><i></i><i></i><i></i></span><figcaption>RIFAT AHMED · NARAYANGANJ, BD</figcaption></figure>
+    <div class="card" style="--c:var(--cy)">
+      <time class="k">FEB 2019 – JUN 2024</time>
+      <h3>B.Sc. in Mechatronics and Industrial Engineering</h3>
+      <p>Chittagong University of Engineering and Technology (CUET)</p>
+      <div class="gpa"><div><strong>3.57</strong><span>junior and senior CGPA</span></div><div><strong>3.26</strong><span>overall CGPA</span></div><div><strong>6.5</strong><span>IELTS Academic</span></div></div>
+      <p class="edu"><b>Thesis:</b> Optimum location selection for mobile manufacturing facilities in Bangladesh using Fuzzy AHP and BWM, supervised by Dr. Jamal Uddin Ahamed.</p>
+      <p class="edu"><b>Top courses:</b> Digital Control System (A+), Mechatronics and Industrial System Design (A+), Engineering Dynamics (A+), System Dynamics and Control (A−).</p>
     </div>
-    <!-- Hero portrait. Upload a photo named  hero-photo.jpg  to your repo to replace the placeholder. -->
-    <div class="photo-frame hero-portrait">
-      <img src="hero-photo.jpg" alt="Rifat Ahmed"
-           onload="this.parentElement.classList.add('loaded')"
-           onerror="this.classList.add('missing')">
-      <div class="placeholder">
-        <strong>Hero portrait</strong>
-        Upload as<br>hero-photo.jpg
-      </div>
     </div>
-  </section>
+    <ol class="tl" id="tl"></ol>
+  </div>
+</div></section>
 
-  <!-- ABOUT -->
-  <section id="about" class="reveal">
-    <div class="section-label"><span class="num">01</span><span>About / Research</span></div>
-    <div class="about-content">
-      <!-- About-section portrait. Upload  about-photo.jpg  to replace. -->
-      <div class="photo-frame about-portrait">
-        <img src="about-photo.jpg" alt="Rifat Ahmed"
-             onload="this.parentElement.classList.add('loaded')"
-             onerror="this.classList.add('missing')">
-        <div class="placeholder">
-          <strong>About photo</strong>
-          Upload as<br>about-photo.jpg
-        </div>
-      </div>
-      <div>
-        <div class="about-prose">
-          <p>
-            I studied Mechatronics and Industrial Engineering at Chittagong University of
-            Engineering &amp; Technology (CUET). My thesis used Fuzzy AHP and BWM to choose
-            locations for mobile manufacturing facilities in Bangladesh. Since graduating I have
-            worked as an independent researcher, together with Kazi Naimur Rahman at CUET.
-          </p>
-          <p>
-            Most of my work is about systems that have to make decisions with imperfect
-            information. I started with hardware: a portable ESP32 and Raspberry Pi device that
-            monitors EV induction motors. Then I looked at how deep learning fault detectors for
-            bearings hold up when operating conditions change, and at reinforcement learning
-            schedulers that keep a factory running when sensor data goes missing.
-          </p>
-          <p>
-            The most useful lesson came from my control work. A learned controller seemed to beat
-            a classical LQG controller by a wide margin, but the classical one had been tuned
-            badly. Once I tuned it properly, the learned controller won in only 1 of 12 cases. I
-            wrote that up instead, and since then I don't trust a good result until I understand
-            why the alternative lost.
-          </p>
-          <p>
-            My newest paper takes this into the field. It plans routes for drones that drop
-            mangrove seeds while flying instead of stopping over every spot, and plants 15 to 32%
-            more seeds per hour than a stop-and-drop drone at two coastal sites in Bangladesh. I
-            want to keep building robots that help restore nature.
-          </p>
-          <p>
-            I am applying to PhD and Masters by Research programmes to continue this work. The
-            code and data behind my papers are public, so anyone can check them.
-          </p>
-        </div>
-        <div class="interests">
-          <span>Learning-Based Control</span>
-          <span>Decision-Making Under Uncertainty</span>
-          <span>State Estimation</span>
-          <span>Fault Diagnosis</span>
-          <span>Industrial IoT</span>
-          <span>Aerial &amp; Field Robotics</span>
-          <span>Route Planning</span>
-          <span>Environmental Robotics</span>
-          <span>Reproducibility</span>
-        </div>
-      </div>
-    </div>
-  </section>
+<style>
+#photos{background:linear-gradient(#061c26cc,#061c26cc)}
+.gal{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:32px}
+.gal button{position:relative;padding:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;aspect-ratio:3/2;background:#02101699;cursor:zoom-in;transition:border-color .25s,box-shadow .25s,transform .25s}
+.gal button:hover{border-color:var(--cy);box-shadow:0 0 30px -8px var(--cy);transform:translateY(-4px)}
+.gal img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}
+.gal button:hover img{transform:scale(1.08)}
+.gal button::after{content:"";position:absolute;inset:0;background:linear-gradient(120deg,transparent 40%,#2ef2ff22 50%,transparent 60%);background-size:250% 100%;background-position:120% 0;transition:background-position .8s}
+.gal button:hover::after{background-position:-20% 0}
+#lb{position:fixed;inset:0;z-index:70;background:#020b10f2;display:none;place-items:center;padding:max(3vw,16px)}
+#lb.open{display:grid}
+#lb img{max-width:100%;max-height:78vh;border-radius:12px;border:1px solid var(--cy);box-shadow:0 0 60px -10px var(--cy)}
+#lb p{color:var(--mute);text-align:center;margin:12px 0 0}
+#lb .ctl{display:flex;gap:10px;justify-content:center;margin-top:14px}
+@media(max-width:1000px){.gal{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:560px){.gal{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="band" id="photos"><div class="wrap">
+  <span class="k">// OFF DUTY</span>
+  <h2 class="scr">Outside the lab</h2>
+  <p class="lede">When I am not buried in models or papers, I am usually somewhere with a camera. The coast, the hills, an unfamiliar village, anywhere the light is doing something interesting. Photography is how I rest, and how I pay attention to the world without trying to optimize it.</p>
+  <div class="gal" id="gal"></div>
+</div></section>
+<div id="lb" role="dialog" aria-modal="true" aria-label="Photo viewer"><div><img id="lbImg" alt=""><p id="lbCap"></p><div class="ctl"><button class="btn" id="lbPrev">← Previous</button><button class="btn" id="lbClose">Close</button><button class="btn" id="lbNext">Next →</button></div></div></div>
 
-  <!-- PUBLICATIONS -->
-  <section id="publications" class="reveal">
-    <div class="section-label"><span class="num">02</span><span>Publications</span></div>
-    <h2 class="section-heading">Selected work, <em>peer-reviewed</em> and in submission.</h2>
-
-    <article class="pub">
-      <div class="pub-meta">
-        <span class="year">2025</span>
-        Published — IEEE
-      </div>
-      <div>
-        <div class="pub-title">
-          Portable Network-Connected Monitoring Device for EV Induction Motors Using ESP32 and Raspberry Pi with Multi-Sensor Data
-        </div>
-        <div class="pub-authors">
-          R. Ahmed, J. I. Haider, M. Hasan, A. K. Debnath, W. Ahmed, S. Uddin
-        </div>
-        <div class="pub-venue">IEEE EICT 2025</div>
-        <a class="pub-link" href="https://doi.org/10.1109/EICT68394.2025.11355550" target="_blank">View on IEEE Xplore →</a>
-      </div>
-    </article>
-
-    <article class="pub">
-      <div class="pub-meta">
-        <span class="year">2026</span>
-        Presented — IEEE
-      </div>
-      <div>
-        <div class="pub-title">
-          Robustness-Aware Comparative Analysis of Deep Learning Architectures for Bearing Fault Detection Across Input Representations and Operating Conditions
-        </div>
-        <div class="pub-authors">R. Ahmed</div>
-        <div class="pub-venue">PEEIACON 2026 (IEEE Conference), Dhaka, Aug. 2026</div>
-        <a class="pub-link" href="https://github.com/rifat562-gif/bearing-fault-robustness" target="_blank">Code on GitHub &rarr;</a>
-      </div>
-    </article>
-
-    <article class="pub">
-      <div class="pub-meta">
-        <span class="year">2026</span>
-        Presented — IEEE
-      </div>
-      <div>
-        <div class="pub-title">
-          Fault-Tolerant Reinforcement Learning for Real-Time IoT-Driven Scheduling in Smart Manufacturing: A POMDP-Based Belief State Approach
-        </div>
-        <div class="pub-authors">R. Ahmed</div>
-        <div class="pub-venue">PEEIACON 2026 (IEEE Conference), Dhaka, Aug. 2026</div>
-        <a class="pub-link" href="https://github.com/rifat562-gif/ft-rls" target="_blank">Code on GitHub &rarr;</a>
-      </div>
-    </article>
-
-    <article class="pub">
-      <div class="pub-meta">
-        <span class="year">2026</span>
-        <span class="status">Under review</span>
-      </div>
-      <div>
-        <div class="pub-title">
-          Baseline Tuning Budget Determines the Reported Advantage of Learned Control under Corrupted Feedback
-        </div>
-        <div class="pub-authors">R. Ahmed, K. N. Rahman</div>
-        <div class="pub-venue">Journal of the Franklin Institute (Elsevier)</div>
-        <a class="pub-link" href="https://doi.org/10.5281/zenodo.24740635" target="_blank">Code &amp; data on Zenodo &rarr;</a>
-      </div>
-    </article>
-
-    <article class="pub">
-      <div class="pub-meta">
-        <span class="year">2026</span>
-        <span class="status">Under review</span>
-      </div>
-      <div>
-        <div class="pub-title">
-          In-Flight Release Route Planning for Precision Drone Seeding of Mangroves: A Release-Pose Generalized Travelling Salesman Problem with Minimum-Time Flight Legs
-        </div>
-        <div class="pub-authors">R. Ahmed, K. N. Rahman</div>
-        <div class="pub-venue">Computers and Electronics in Agriculture (Elsevier)</div>
-        <a class="pub-link" href="https://doi.org/10.5281/zenodo.24852751" target="_blank">Code &amp; data on Zenodo &rarr;</a>
-      </div>
-    </article>
-
-    <article class="pub">
-      <div class="pub-meta">
-        <span class="year">2027</span>
-        <span class="status">Under review</span>
-      </div>
-      <div>
-        <div class="pub-title">
-          A Misspecified Covariance Explains the Reported Advantage of Belief-State Reinforcement Learning Under Corrupted Feedback
-        </div>
-        <div class="pub-authors">R. Ahmed, K. N. Rahman</div>
-        <div class="pub-venue">ICEEICT 2027 (IEEE Conference)</div>
-      </div>
-    </article>
-  </section>
-
-  <!-- PROJECTS -->
-  <section id="projects" class="reveal">
-    <div class="section-label"><span class="num">03</span><span>Projects</span></div>
-    <h2 class="section-heading">Things I have built, <em>in detail.</em></h2>
-
-    <div class="projects">
-      <div class="project">
-        <div class="project-num">i.</div>
-        <div>
-          <h3>Image-Processing Object Sorting Robot</h3>
-          <p>
-            Automated pick-and-sort robotic system on Raspberry Pi with OpenCV for real-time
-            shape detection. Integrates camera-based recognition, servo gripping, and DC-motor
-            turning to sort objects by their geometric features.
-          </p>
-          <div class="project-tags">
-            <span>Raspberry Pi</span><span>OpenCV</span><span>Robotics</span>
-          </div>
-        </div>
-        <a class="project-link" href="https://github.com/rifat562-gif/object-sorting-robot" target="_blank">Repo →</a>
-      </div>
-
-      <div class="project">
-        <div class="project-num">ii.</div>
-        <div>
-          <h3>Data-Driven Retail Inventory Management</h3>
-          <p>
-            End-to-end inventory analytics pipeline for demand forecasting and stockout-risk
-            prediction, paired with EOQ/ROP-based replenishment recommendations. Includes a
-            dashboard for monitoring inventory status.
-          </p>
-          <div class="project-tags">
-            <span>Forecasting</span><span>OR</span><span>Dashboard</span>
-          </div>
-        </div>
-        <a class="project-link" href="https://github.com/rifat562-gif/retail-inventory-management" target="_blank">Repo →</a>
-      </div>
-
-      <div class="project">
-        <div class="project-num">iii.</div>
-        <div>
-          <h3>Skin Disease Classification Web App</h3>
-          <p>
-            CNN-based skin-lesion classifier trained on the HAM10000 dataset, deployed with a
-            Flask API and React frontend for real-time prediction through an interactive
-            diagnostic interface.
-          </p>
-          <div class="project-tags">
-            <span>CNN</span><span>Flask</span><span>React</span>
-          </div>
-        </div>
-        <a class="project-link" href="https://github.com/rifat562-gif/skin-disease-classification-webapp" target="_blank">Repo →</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- EDUCATION -->
-  <section id="education" class="reveal">
-    <div class="section-label"><span class="num">04</span><span>Education</span></div>
-
-    <div class="edu-block">
-      <div class="row">
-        <div class="meta">Feb 2019 — Jun 2024</div>
-        <div>
-          <h3>B.Sc. in Mechatronics and Industrial Engineering</h3>
-          <div class="school">Chittagong University of Engineering &amp; Technology (CUET)</div>
-          <div class="meta" style="margin-top:0.4rem">CGPA 3.26 / 4.00 &nbsp;·&nbsp; Junior–Senior CGPA 3.57 / 4.00</div>
-          <div class="thesis">
-            <strong>Thesis —</strong> <em>Optimum Location Selection for Mobile Manufacturing
-            Facilities in Bangladesh: A Fuzzy AHP and BWM Approach.</em>
-            <br>Supervisor: Dr. Jamal Uddin Ahamed, CUET.
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- PHOTOGRAPHY -->
-  <section id="photography" class="reveal">
-    <div class="section-label"><span class="num">05</span><span>Photography / Hobby</span></div>
-    <h2 class="section-heading">Outside the lab — <em>looking through a lens.</em></h2>
-    <p class="photo-intro">
-      When I am not buried in models or papers, I am usually somewhere with a camera. The coast,
-      the hills, an unfamiliar village — anywhere the light is doing something interesting.
-      Photography is how I rest, and how I pay attention to the world without trying to optimize it.
-    </p>
-    <div class="gallery">
-      <div class="photo-frame"><img src="photo-1.jpg"  alt="A seagull gliding over the sea" loading="lazy"></div>
-      <div class="photo-frame"><img src="photo-2.jpg"  alt="Lanterns at dusk on the beach" loading="lazy"></div>
-      <div class="photo-frame"><img src="photo-3.jpg"  alt="Thatched roof above a still lake" loading="lazy"></div>
-      <div class="photo-frame"><img src="photo-4.jpg"  alt="Tree against misty mountains" loading="lazy"></div>
-      <div class="photo-frame"><img src="photo-5.jpg"  alt="Beach hut framed by palm trees" loading="lazy"></div>
-      <div class="photo-frame"><img src="photo-6.jpg"  alt="Portrait of a stray dog" loading="lazy"></div>
-      <div class="photo-frame"><img src="photo-7.jpg"  alt="Distant cliffs across calm water" loading="lazy"></div>
-      <div class="photo-frame"><img src="photo-8.jpg"  alt="Wooden fishing boat at sea" loading="lazy"></div>
-      <div class="photo-frame"><img src="photo-9.jpg"  alt="Sun setting over the ocean" loading="lazy"></div>
-      <div class="photo-frame"><img src="photo-10.jpg" alt="A seagull above turquoise sea" loading="lazy"></div>
-    </div>
-  </section>
-
-  <!-- CONTACT -->
-  <section id="contact" class="reveal">
-    <div class="section-label"><span class="num">06</span><span>Contact</span></div>
-    <h2 class="section-heading">Open to collaboration, <em>research, or simply a conversation.</em></h2>
-
-    <div class="contact-grid">
-      <div class="contact-card">
-        <div class="label">Email</div>
-        <a href="mailto:rifata562@gmail.com">rifata562@gmail.com</a>
-      </div>
-      <div class="contact-card">
-        <div class="label">ORCID</div>
-        <a href="https://orcid.org/0009-0000-2430-7400" target="_blank">0009-0000-2430-7400</a>
-      </div>
-      <div class="contact-card">
-        <div class="label">GitHub</div>
-        <a href="https://github.com/rifat562-gif" target="_blank">github.com/rifat562-gif</a>
-      </div>
-      <div class="contact-card">
-        <div class="label">LinkedIn</div>
-        <a href="https://www.linkedin.com/in/rifat-ahmed-5b2a33321" target="_blank">in/rifat-ahmed</a>
-      </div>
-      <div class="contact-card">
-        <div class="label">Location</div>
-        <span class="value">Narayanganj, Bangladesh</span>
-      </div>
-    </div>
-  </section>
-
+<style>
+#contact{text-align:center;overflow:hidden;background:radial-gradient(60% 80% at 50% 100%,#ff3d8b33,transparent),radial-gradient(60% 80% at 50% 0%,#2ef2ff22,transparent)}
+#contact h2{font:900 clamp(34px,6vw,68px)/1 Orbitron,sans-serif;text-shadow:0 0 30px #2ef2ff66}
+#mail{font:700 clamp(20px,3vw,32px) Sora,sans-serif;margin:24px 0 10px;overflow-wrap:anywhere;color:var(--cy)}
+#contact .cta{justify-content:center}
+#copied{min-height:1.5em;color:var(--lm);font-size:14px;margin:10px 0 0}
+footer{padding:22px max(5vw,16px);text-align:center;color:var(--mute);font-size:14px;border-top:1px solid var(--line);background:var(--bg)}
+</style>
+<section class="band" id="contact"><div class="wrap">
+  <span class="k">// CONTACT</span>
+  <h2 class="scr">Let's build the future</h2>
+  <p class="lede" style="margin-inline:auto">I'm looking for a fully funded PhD where I can keep learning and work across control, robotics and data. Research collaborations are welcome too.</p>
+  <div id="mail">rifata562@gmail.com</div>
+  <div class="cta">
+    <button class="btn hot mag" id="copy">Copy email</button>
+    <a class="btn mag" href="https://www.linkedin.com/in/rifat-ahmed-5b2a33321">LinkedIn</a>
+    <a class="btn mag" href="https://github.com/rifat562-gif">GitHub</a>
+    <a class="btn mag" href="https://orcid.org/0009-0000-2430-7400">ORCID</a>
+    <a class="btn mag" href="cv.pdf">Download CV</a>
+  </div>
+  <p id="copied" aria-live="polite"></p>
+</div></section>
 </main>
-
-<!-- Lightbox: opens when a gallery photo is clicked -->
-<div class="lightbox" id="lightbox">
-  <button class="lightbox-close" type="button">Close ✕</button>
-  <img alt="">
-</div>
-
-<footer>
-  Rifat Ahmed &nbsp;·&nbsp; 2026
-</footer>
+<footer>Rifat Ahmed · Narayanganj, Bangladesh</footer>
 
 <script>
-  // scroll-triggered reveals
-  const io = new IntersectionObserver((entries) => {
-    entries.forEach(e => {
-      if (e.isIntersecting) {
-        e.target.classList.add('in');
-        io.unobserve(e.target);
-      }
-    });
-  }, { threshold: 0.1, rootMargin: '0px 0px -100px 0px' });
-  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const fine=matchMedia('(pointer: fine)').matches;
+const small=innerWidth<700;
+const rgba=(h,a)=>{const n=parseInt(h.slice(1),16);return`rgba(${n>>16},${(n>>8)&255},${n&255},${a})`};
+const CY='#2ef2ff',PK='#ff3d8b',LM='#b6ff3b',INK='#e8fdff',MU='#9ac3c9',LN='#1b4b57';
 
-  // lightbox for gallery
-  const lb = document.getElementById('lightbox');
-  const lbImg = lb.querySelector('img');
-  document.querySelectorAll('.gallery .photo-frame img').forEach(img => {
-    img.parentElement.addEventListener('click', () => {
-      lbImg.src = img.src;
-      lbImg.alt = img.alt;
-      lb.classList.add('open');
-    });
-  });
-  lb.addEventListener('click', () => lb.classList.remove('open'));
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') lb.classList.remove('open');
-  });
+/* content */
+const interests=['Learning-based control','Decision-making under uncertainty','State estimation','Fault diagnosis','Industrial IoT','Aerial and field robotics','Route planning','Environmental robotics','Reproducibility'];
+const mq=a=>[...a,...a].map(t=>`<span>${t}</span><span><em>◆</em></span>`).join('');
+$('#mq1').innerHTML=mq(interests);$('#mq2').innerHTML=mq([...interests].reverse());
+
+const pubs=[
+ {s:'r',t:'In-Flight Release Route Planning for Precision Drone Seeding of Mangroves: A Release-Pose Generalized Travelling Salesman Problem with Minimum-Time Flight Legs',v:'R. Ahmed and K. N. Rahman. Submitted to Computers and Electronics in Agriculture (Elsevier), 2026.',l:'https://doi.org/10.5281/zenodo.24852751',ln:'Zenodo'},
+ {s:'r',t:'Baseline Tuning Budget Determines the Reported Advantage of Learned Control under Corrupted Feedback',v:'R. Ahmed and K. N. Rahman. Submitted to the Journal of the Franklin Institute (Elsevier), 2026.',l:'https://doi.org/10.5281/zenodo.24740635',ln:'Zenodo'},
+ {s:'r',t:'A Misspecified Covariance Explains the Reported Advantage of Belief-State Reinforcement Learning Under Corrupted Feedback',v:'R. Ahmed and K. N. Rahman. Under review at ICEEICT 2027 (IEEE), Dhaka.'},
+ {s:'p',t:'Robustness-Aware Comparative Analysis of Deep Learning Architectures for Bearing Fault Detection Across Input Representations and Operating Conditions',v:'R. Ahmed. Presented at IEEE PEEIACON 2026, Dhaka, Aug. 2026.',l:'https://github.com/rifat562-gif/bearing-fault-robustness',ln:'Code on GitHub'},
+ {s:'p',t:'Fault-Tolerant Reinforcement Learning for Real-Time IoT-Driven Scheduling in Smart Manufacturing: A POMDP-Based Belief State Approach',v:'R. Ahmed. Presented at IEEE PEEIACON 2026, Dhaka, Aug. 2026.',l:'https://github.com/rifat562-gif/ft-rls',ln:'Code on GitHub'},
+ {s:'p',t:'Portable Network-Connected Monitoring Device for EV Induction Motors Using ESP32 and Raspberry Pi with Multi-Sensor Data',v:'R. Ahmed, J. I. Haider, M. Hasan, A. K. Debnath, W. Ahmed and S. Uddin. In Proc. 7th Int. Conf. EICT, Khulna, 2025.',l:'https://doi.org/10.1109/EICT68394.2025.11355550',ln:'IEEE Xplore'}
+];
+const drawPubs=f=>{$('#pubs').innerHTML=pubs.filter(p=>f==='all'||p.s===f).map((p,i)=>`<div class="pub" style="animation-delay:${i*70}ms"><span class="s ${p.s}">${p.s==='p'?'PUBLISHED':'IN REVIEW'}</span><div><h3>${p.t}</h3><p>${p.v}${p.l?` <a href="${p.l}">${p.ln} →</a>`:''}</p></div></div>`).join('')};
+drawPubs('all');
+$$('.filters button').forEach(b=>b.addEventListener('click',()=>{$$('.filters button').forEach(x=>x.setAttribute('aria-pressed',x===b));drawPubs(b.dataset.f)}));
+addEventListener('claude:export',e=>e.detail.setRows('#pubs',pubs.map(p=>({Title:p.t,Details:p.v,Status:p.s==='p'?'Published':'Under review',Link:p.l||''}))));
+
+const ic={
+ robot:'<path d="M4 20h16M8 20v-4l4-6 5 3"/><circle cx="12" cy="10" r="1.6"/><path d="M17 13l2 3h-4z"/>',
+ chart:'<path d="M4 19V5M4 19h16"/><path d="M7 15l4-4 3 3 5-6"/>',
+ web:'<g class="sp"><circle cx="12" cy="12" r="8" stroke-dasharray="4 3"/></g><path d="M9 12l2 2 4-4"/>'
+};
+const projs=[
+ {c:'var(--cy)',i:'robot',g:'object-sorting-robot',h:'Object sorting robot',p:"A pick-and-sort robot on Raspberry Pi. OpenCV reads each object's shape from a camera, then a servo gripper and a DC-motor turntable sort it."},
+ {c:'var(--lm)',i:'chart',g:'retail-inventory-management',h:'Retail inventory analytics',p:'A pipeline for demand forecasting and stockout-risk prediction, with EOQ and ROP based reorder advice and a monitoring dashboard.'},
+ {c:'var(--pk)',i:'web',g:'skin-disease-classification-webapp',h:'Skin disease classifier app',p:'A CNN trained on HAM10000 for multi-class skin lesion classification, served as a web app with a Flask API and a React front end.'}
+];
+$('#projs').innerHTML=projs.map(x=>`<article class="card proj" style="--c:${x.c}"><div class="ic"><svg viewBox="0 0 24 24">${ic[x.i]}</svg></div><h3>${x.h}</h3><p>${x.p}</p><a href="https://github.com/rifat562-gif/${x.g}">View on GitHub →</a></article>`).join('');
+
+const skills=[
+ ['Machine learning and RL','var(--pk)','PyTorch, TensorFlow/Keras, scikit-learn, Stable-Baselines3, CNN, LSTM, CNN+LSTM, PPO, SAC, POMDP and belief-state methods, Recurrent policies, SHAP, OpenCV'],
+ ['Control and estimation','var(--cy)','LQR/LQG, Kalman filtering, Innovation-gated filters, Bias-augmented filters, IMM, Smith predictor, ARX system identification, Networked control under loss and delay, PID'],
+ ['Drones and geospatial','var(--lm)','PX4 SITL, MAVLink offboard control, Minimum-time trajectory planning, Sentinel-2 imagery, Tide models (pyTMD)'],
+ ['Embedded systems and IIoT','var(--cy)','ESP32, Raspberry Pi, Arduino, Multi-sensor data acquisition, MQTT/Mosquitto, Node-RED, InfluxDB, Grafana'],
+ ['Optimization and OR','var(--pk)','Linear and integer programming, Convex optimization (CVXPY), Generalized TSP, LKH, ALNS, EOQ/ROP, AHP, Fuzzy AHP, BWM'],
+ ['Signals and experiments','var(--lm)','FFT, STFT, Time-series analysis, Feature engineering, Multi-seed evaluation, Bootstrap confidence intervals, Significance testing, Hyperparameter search, Selection-bias analysis'],
+ ['Programming and tools','var(--cy)','Python, C/C++, MATLAB, SQL, NumPy, Pandas, Flask, GitHub, LaTeX, Linux']
+];
+$('#sk').innerHTML=skills.map(([h,c,l])=>`<article class="card" style="--c:${c}"><h3>${h}</h3><div class="chips">${l.split(', ').map(t=>`<span class="chip">${t}</span>`).join('')}</div></article>`).join('');
+
+const tl=[
+ {c:'var(--cy)',d:'2024 – NOW',h:'Independent researcher',p:'Working with Kazi Naimur Rahman (CUET) on learned control, drone route planning and fault diagnosis.'},
+ {c:'var(--pk)',d:'MAY 2023 – JUN 2024',h:'Publication Secretary, IEOM CUET Student Chapter',p:'Helped run an inter-university poster competition. The chapter won the IEOM Outstanding Student Chapter Award (Gold).'},
+ {c:'var(--lm)',d:'MAY 2023 – JUN 2024',h:'Joint Office Secretary, CUET Sports Club',p:'Handled admin and logistics for inter- and intra-university tournaments. Also Assistant Publication Secretary at Green for Peace.'},
+ {c:'var(--cy)',d:'2021 AND 2022',h:'Teaching robotics',p:'Ran a five-day Arduino and electronics workshop for freshmen, and trained school students to build line-follower and obstacle-avoider robots.'},
+ {c:'var(--pk)',d:'2019 – 2024',h:'Awards',p:'Technical scholarship in 2019 and 2021 (top 15 in department), 2nd runner-up at Inter-University Robo Soccer at IUT, and table tennis champion at CUET.'}
+];
+$('#tl').innerHTML=tl.map(x=>`<li style="--c:${x.c}"><time>${x.d}</time><h3>${x.h}</h3><p>${x.p}</p></li>`).join('');
+
+const photos=['A seagull gliding over the sea','Lanterns at dusk on the beach','Thatched roof above a still lake','Tree against misty mountains','Beach hut framed by palm trees','Portrait of a stray dog','Distant cliffs across calm water','Wooden fishing boat at sea','Sun setting over the ocean','A seagull above turquoise sea'];
+$('#gal').innerHTML=photos.map((a,i)=>`<button data-i="${i}" aria-label="Open photo: ${a}"><img src="photo-${i+1}.jpg" alt="${a}" loading="lazy" width="1400" height="933"></button>`).join('');
+const lb=$('#lb');let li=0;const show=i=>{li=(i+photos.length)%photos.length;$('#lbImg').src=`photo-${li+1}.jpg`;$('#lbImg').alt=photos[li];$('#lbCap').textContent=photos[li]};
+$$('#gal button').forEach(b=>b.addEventListener('click',()=>{show(+b.dataset.i);lb.classList.add('open');$('#lbClose').focus()}));
+$('#lbClose').addEventListener('click',()=>lb.classList.remove('open'));$('#lbPrev').addEventListener('click',()=>show(li-1));$('#lbNext').addEventListener('click',()=>show(li+1));
+lb.addEventListener('click',e=>{if(e.target===lb)lb.classList.remove('open')});
+addEventListener('keydown',e=>{if(!lb.classList.contains('open'))return;if(e.key==='Escape')lb.classList.remove('open');if(e.key==='ArrowLeft')show(li-1);if(e.key==='ArrowRight')show(li+1)});
+
+/* boot */
+const boot=$('#boot');
+const endBoot=()=>boot.classList.add('off');
+if(still)endBoot();else{
+ const lines=['> booting rifat.ahmed','> loading research modules','  control ........ <b>[ok]</b>','  robotics ....... <b>[ok]</b>','  fault diagnosis  <b>[ok]</b>','> launching hologram'];
+ let i=0;const bt=$('#bootTxt'),bb=$('#bootBar');
+ const step=()=>{if(boot.classList.contains('off'))return;bt.innerHTML=lines.slice(0,i+1).join('\n');bb.style.width=((i+1)/lines.length*100)+'%';i++;if(i<lines.length)setTimeout(step,210);else setTimeout(endBoot,380)};
+ step();boot.addEventListener('click',endBoot);setTimeout(endBoot,3000);
+}
+
+/* clock */
+const clk=$('#clock');const tick=()=>{const d=new Date(Date.now()+(6*60+new Date().getTimezoneOffset())*6e4);clk.textContent='DHK '+[d.getHours(),d.getMinutes(),d.getSeconds()].map(n=>String(n).padStart(2,'0')).join(':')};tick();setInterval(tick,1000);
+
+/* scramble text */
+const glyphs='01<>/\\[]{}#*+=?^_';
+const scramble=(el,to)=>{const from=el.textContent;to=to??from;let f=0;const n=to.length,q=[...to].map((c,i)=>({c,s:Math.floor(Math.random()*12)+i*.6}));cancelAnimationFrame(el._r);const run=()=>{let out='',done=0;q.forEach(o=>{if(f>=o.s+8){out+=o.c;done++}else if(f>=o.s)out+=o.c===' '?' ':glyphs[Math.random()*glyphs.length|0];else out+=from[q.indexOf(o)]??''});el.textContent=out;f++;if(done<n)el._r=requestAnimationFrame(run)};run()};
+if(!still){
+ const roles=['learning-based control','fault diagnosis','drone route planning','state estimation','industrial IoT','environmental robotics'];let ri=0;const re=$('#role');
+ setInterval(()=>{ri=(ri+1)%roles.length;scramble(re,roles[ri])},2800);
+ const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){so.unobserve(e.target);scramble(e.target)}}),{threshold:.6});
+ $$('.scr').forEach(h=>so.observe(h));
+}
+
+/* counters */
+const countObs=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting||still)return;countObs.unobserve(e.target);const el=e.target,n=+el.dataset.n,d=+(el.dataset.d||0),t0=performance.now();const st=t=>{const k=Math.min(1,(t-t0)/1500);el.textContent=(n*(1-(1-k)**3)).toFixed(d);if(k<1)requestAnimationFrame(st)};requestAnimationFrame(st)}),{threshold:.6});
+$$('[data-n]').forEach(el=>countObs.observe(el));
+
+/* chip wave */
+if(!still){const chips=$$('.chip');let ci=0;setInterval(()=>{chips.forEach(c=>c.classList.remove('lit'));for(let k=0;k<4;k++)chips[(ci+k*9)%chips.length]?.classList.add('lit');ci=(ci+1)%chips.length},700)}
+
+/* cards, cursor, magnets */
+$$('.card').forEach(c=>{
+ c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;c.style.setProperty('--x',x*100+'%');c.style.setProperty('--y',y*100+'%');if(!still&&e.pointerType==='mouse'){c.style.setProperty('--ry',(x-.5)*9+'deg');c.style.setProperty('--rx',(.5-y)*9+'deg')}});
+ c.addEventListener('pointerleave',()=>{c.style.setProperty('--rx','0deg');c.style.setProperty('--ry','0deg')});
+});
+let mx=innerWidth/2,my=innerHeight/2,cx=mx,cy=my;
+addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY});
+const cur=$('#cur'),dot=$('#dot');
+if(fine){document.addEventListener('pointerover',e=>cur.classList.toggle('big',!!e.target.closest('a,button,canvas#hc')))}
+$$('.mag').forEach(b=>{b.addEventListener('pointermove',e=>{if(still||e.pointerType!=='mouse')return;const r=b.getBoundingClientRect();b.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.25}px,${(e.clientY-r.top-r.height/2)*.35}px)`});b.addEventListener('pointerleave',()=>b.style.transform='')});
+
+/* scroll */
+const bar=$('#bar'),navs=$$('#links a'),secs=navs.map(a=>$(a.getAttribute('href'))),tlEl=$('#tl');
+let lastY=scrollY,vel=0;
+const onScroll=()=>{const h=document.documentElement;bar.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%';let c=-1;secs.forEach((s,i)=>{if(s.getBoundingClientRect().top<140)c=i});navs.forEach((a,i)=>a.classList.toggle('on',i===c));const r=tlEl.getBoundingClientRect(),k=Math.min(1,Math.max(0,(innerHeight*.75-r.top)/r.height));tlEl.style.setProperty('--fill',k*100+'%')};
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+$('#copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText('rifata562@gmail.com');$('#copied').textContent='Email copied to clipboard.'}catch(err){$('#copied').textContent="Copy didn't work here, so select the address above."}});
+
+/* canvas helper */
+const fit=(cv,max=1.75)=>{const r=cv.getBoundingClientRect(),d=Math.min(max,devicePixelRatio||1);cv.width=Math.max(1,r.width*d);cv.height=Math.max(1,r.height*d);const x=cv.getContext('2d');x.setTransform(d,0,0,d,0,0);return[x,r.width,r.height]};
+const vis=new Map();const vo=new IntersectionObserver(es=>es.forEach(e=>vis.set(e.target,e.isIntersecting)));
+let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+
+/* background: starfield + grid */
+const bg=$('#bg');let [bx,BW,BH]=fit(bg,1.5);
+const NS=small?110:230;const stars=Array.from({length:NS},()=>({x:(Math.random()-.5)*2,y:(Math.random()-.5)*2,z:Math.random()}));
+const drawBg=t=>{bx.clearRect(0,0,BW,BH);const sp=.0016+Math.min(.03,Math.abs(vel)*.0004);const ox=(mx/BW-.5)*30,oy=(my/BH-.5)*30;
+ for(const s of stars){s.z-=sp;if(s.z<=.02){s.z=1;s.x=(Math.random()-.5)*2;s.y=(Math.random()-.5)*2}const k=1/s.z,x=BW/2+s.x*BW*.5*k*.5-ox*(1-s.z),y=BH/2+s.y*BH*.5*k*.5-oy*(1-s.z);if(x<0||x>BW||y<0||y>BH)continue;const a=Math.min(1,(1-s.z)*1.3),len=sp*k*60;bx.strokeStyle=rgba(s.x>0?CY:INK,a*.8);bx.lineWidth=Math.max(.6,(1-s.z)*2.2);bx.beginPath();bx.moveTo(x,y);bx.lineTo(x+(x-BW/2)*len*.02,y+(y-BH/2)*len*.02);bx.stroke()}
+ const fade=Math.max(0,1-scrollY/(BH*.9));if(fade>0){const hz=BH*.64,gb=BH;bx.save();bx.globalAlpha=fade*.55;const grd=bx.createLinearGradient(0,hz,0,gb);grd.addColorStop(0,rgba(PK,0));grd.addColorStop(1,rgba(PK,.5));bx.strokeStyle=grd;bx.lineWidth=1;
+  for(let i=-14;i<=14;i++){bx.beginPath();bx.moveTo(BW/2+i*12-ox,hz);bx.lineTo(BW/2+i*BW*.16-ox*3,gb);bx.stroke()}
+  const off=(t*.00025)%1;for(let j=0;j<12;j++){const p=((j+off)/12)**2.2,y=hz+(gb-hz)*p;bx.globalAlpha=fade*.55*p;bx.beginPath();bx.moveTo(0,y);bx.lineTo(BW,y);bx.stroke()}
+  bx.restore()}
+};
+
+/* hologram */
+const hc=$('#hc');let [hx,HW,HH]=fit(hc);
+const NP=small?150:260,sph=[];for(let i=0;i<NP;i++){const y=1-2*(i+.5)/NP,r=Math.sqrt(1-y*y),th=i*2.39996;sph.push([Math.cos(th)*r,y,Math.sin(th)*r])}
+const nb=sph.map((p,i)=>sph.map((q,j)=>[j,(p[0]-q[0])**2+(p[1]-q[1])**2+(p[2]-q[2])**2]).filter(a=>a[0]>i).sort((a,b)=>a[1]-b[1]).slice(0,2).map(a=>a[0]));
+const rings=[{tx:1.15,tz:.2,col:CY,sp:.5,lab:['learning-based control','state estimation']},{tx:-.55,tz:.9,col:PK,sp:-.38,lab:['fault diagnosis','industrial IoT']},{tx:.25,tz:-1.05,col:LM,sp:.3,lab:['drone route planning','environmental robotics']}];
+let ay=0,ax=-.25,drag=null,vy=.004;
+hc.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY};hc.setPointerCapture(e.pointerId)});
+hc.addEventListener('pointermove',e=>{if(!drag)return;vy=(e.clientX-drag.x)*.0009;ax=Math.max(-1.1,Math.min(1.1,ax+(e.clientY-drag.y)*.004));drag={x:e.clientX,y:e.clientY}});
+hc.addEventListener('pointerup',()=>{drag=null});
+const rot=(p,a,b)=>{let[x,y,z]=p;let c=Math.cos(a),s=Math.sin(a);[x,z]=[x*c+z*s,-x*s+z*c];c=Math.cos(b);s=Math.sin(b);[y,z]=[y*c-z*s,y*s+z*c];return[x,y,z]};
+const tilt=(p,tx,tz)=>{let[x,y,z]=p;let c=Math.cos(tx),s=Math.sin(tx);[y,z]=[y*c-z*s,y*s+z*c];c=Math.cos(tz);s=Math.sin(tz);[x,y]=[x*c-y*s,x*s+y*c];return[x,y,z]};
+const drawHolo=t=>{hx.clearRect(0,0,HW,HH);const R=Math.min(HW,HH)*.26,cxh=HW/2,cyh=HH/2,F=R*3.2;
+ if(!drag){ay+=vy;vy+=(.004-vy)*.02}
+ const proj=p=>{const s=F/(F+p[2]*R);return[cxh+p[0]*R*s,cyh+p[1]*R*s,p[2],s]};
+ const g=hx.createRadialGradient(cxh,cyh,0,cxh,cyh,R*1.5);g.addColorStop(0,rgba(CY,.28));g.addColorStop(.5,rgba(PK,.08));g.addColorStop(1,rgba(CY,0));hx.fillStyle=g;hx.beginPath();hx.arc(cxh,cyh,R*1.5,0,7);hx.fill();
+ const P=sph.map(p=>proj(rot(p,ay,ax)));
+ const scanY=cyh+Math.sin(t/1400)*R;
+ hx.lineWidth=.8;nb.forEach((js,i)=>js.forEach(j=>{const a=P[i],b=P[j],d=(2-(a[2]+b[2]))/4;hx.strokeStyle=rgba(CY,.08+d*.3);hx.beginPath();hx.moveTo(a[0],a[1]);hx.lineTo(b[0],b[1]);hx.stroke()}));
+ P.forEach((p,i)=>{const d=(1-p[2])/2,near=Math.abs(p[1]-scanY)<10;hx.fillStyle=near?rgba(LM,.95):rgba(sph[i][1]>0?CY:PK,.25+d*.75);hx.beginPath();hx.arc(p[0],p[1],(near?2.6:1.2+d*1.6)*p[3],0,7);hx.fill()});
+ hx.strokeStyle=rgba(LM,.35);hx.lineWidth=1;hx.beginPath();const w=Math.sqrt(Math.max(0,R*R-(scanY-cyh)**2));hx.moveTo(cxh-w,scanY);hx.lineTo(cxh+w,scanY);hx.stroke();
+ hx.font=`600 ${small?11:12.5}px Inter,sans-serif`;
+ rings.forEach((rg,ri)=>{const RR=1.38+ri*.16;const pts=[];for(let k=0;k<=72;k++){const a=k/72*Math.PI*2;pts.push(proj(rot(tilt([Math.cos(a)*RR,0,Math.sin(a)*RR],rg.tx,rg.tz),ay*.3,ax)))}
+  for(let k=0;k<72;k++){const a=pts[k],b=pts[k+1];hx.strokeStyle=rgba(rg.col,a[2]>0?.14:.5);hx.lineWidth=a[2]>0?1:1.6;hx.beginPath();hx.moveTo(a[0],a[1]);hx.lineTo(b[0],b[1]);hx.stroke()}
+  rg.lab.forEach((lb,li)=>{const a=t/1000*rg.sp+li*Math.PI;const q=proj(rot(tilt([Math.cos(a)*RR,0,Math.sin(a)*RR],rg.tx,rg.tz),ay*.3,ax));const front=q[2]<0,al=front?1:.35;
+   const gl=hx.createRadialGradient(q[0],q[1],0,q[0],q[1],14);gl.addColorStop(0,rgba(rg.col,.8*al));gl.addColorStop(1,rgba(rg.col,0));hx.fillStyle=gl;hx.beginPath();hx.arc(q[0],q[1],14,0,7);hx.fill();
+   hx.fillStyle=rgba(INK,al);hx.beginPath();hx.arc(q[0],q[1],3.5,0,7);hx.fill();
+   const tw=hx.measureText(lb).width,lx=Math.min(HW-tw-14,Math.max(6,q[0]+10)),ly=q[1]-10;hx.fillStyle=rgba('#03121a',.75*al);hx.fillRect(lx-5,ly-13,tw+10,19);hx.strokeStyle=rgba(rg.col,.8*al);hx.strokeRect(lx-5,ly-13,tw+10,19);hx.fillStyle=rgba(rg.col,al);hx.fillText(lb,lx,ly+1)})});
+ hx.font='700 11px Orbitron,sans-serif';hx.fillStyle=rgba(MU,.9);hx.fillText('RESEARCH CORE · '+String(Math.round((ay*57.3)%360+360)%360).padStart(3,'0')+'°',HW*.06+8,HH*.06+40);
+};
+
+/* lab 1: filter */
+const L1=$('#lab1');let [l1,W1,H1]=fit(L1);const s1=[],e1=[];let ev=0,ph=0;
+const drawL1=()=>{l1.clearRect(0,0,W1,H1);ph+=.07;const tr=Math.sin(ph)*.5+Math.sin(ph*.41)*.3,lost=Math.sin(ph*.19)>.85,nz=lost?null:tr+(rnd()-.5)*.75;ev+=nz===null?.02*(tr-ev):.17*(nz-ev);s1.push(nz);e1.push(ev);const n=Math.floor(W1/3);while(s1.length>n){s1.shift();e1.shift()}
+ l1.strokeStyle=rgba(LN,1);l1.lineWidth=1;for(let y=H1/4;y<H1;y+=H1/4){l1.beginPath();l1.moveTo(0,y);l1.lineTo(W1,y);l1.stroke()}
+ const yy=v=>H1/2+12-v*H1*.32;l1.strokeStyle=rgba(PK,.8);l1.lineWidth=1.2;l1.beginPath();let pen=0;s1.forEach((v,i)=>{if(v===null){pen=0;return}pen?l1.lineTo(i*3,yy(v)):l1.moveTo(i*3,yy(v));pen=1});l1.stroke();
+ l1.strokeStyle=CY;l1.lineWidth=2.6;l1.shadowColor=CY;l1.shadowBlur=8;l1.beginPath();e1.forEach((v,i)=>i?l1.lineTo(i*3,yy(v)):l1.moveTo(i*3,yy(v)));l1.stroke();l1.shadowBlur=0;
+ l1.font='600 11.5px Inter,sans-serif';l1.fillStyle=PK;l1.fillText(lost?'feedback lost':'noisy feedback',10,18);l1.fillStyle=CY;l1.fillText('filtered estimate',W1-108,18);
+};
+
+/* lab 2: drone */
+const L2=$('#lab2');let [l2,W2,H2]=fit(L2);let dp=[],sg=[],tot=0;
+const build2=()=>{seed=11;dp=Array.from({length:12},()=>({x:18+rnd()*(W2-36),y:22+rnd()*(H2-40),t:-1}));const left=[...dp.keys()];let c=left.shift();const rt=[c];while(left.length){let bi=0,bd=1e9;left.forEach((j,k)=>{const d=Math.hypot(dp[j].x-dp[c].x,dp[j].y-dp[c].y);if(d<bd){bd=d;bi=k}});c=left.splice(bi,1)[0];rt.push(c)}rt.push(rt[0]);sg=[];tot=0;for(let i=0;i<rt.length-1;i++){const a=dp[rt[i]],b=dp[rt[i+1]],l=Math.hypot(b.x-a.x,b.y-a.y);sg.push({a,b,l,s:tot});tot+=l}};build2();
+const drawL2=t=>{l2.clearRect(0,0,W2,H2);const d=(t*.06)%tot;if(d<8)dp.forEach(p=>p.t=-1);
+ l2.setLineDash([4,6]);l2.strokeStyle=rgba(CY,.4);l2.lineWidth=1.3;l2.beginPath();sg.forEach((s,i)=>{if(!i)l2.moveTo(s.a.x,s.a.y);l2.lineTo(s.b.x,s.b.y)});l2.stroke();l2.setLineDash([]);
+ let X=0,Y=0;l2.strokeStyle=CY;l2.lineWidth=2.4;l2.beginPath();let f=1;for(const s of sg){if(s.s>d)break;const k=Math.min(1,(d-s.s)/s.l);if(f)l2.moveTo(s.a.x,s.a.y);f=0;X=s.a.x+(s.b.x-s.a.x)*k;Y=s.a.y+(s.b.y-s.a.y)*k;l2.lineTo(X,Y);if(k>.85&&s.b.t<0)s.b.t=t}l2.stroke();
+ dp.forEach(p=>{const on=p.t>=0,a=on?Math.min(1,(t-p.t)/600):0;l2.fillStyle=on?LM:rgba(MU,.6);l2.beginPath();l2.arc(p.x,p.y,on?3.5+a*1.5:3,0,7);l2.fill();if(on&&a<1){l2.strokeStyle=rgba(LM,1-a);l2.beginPath();l2.arc(p.x,p.y,5+a*16,0,7);l2.stroke()}});
+ const gl=l2.createRadialGradient(X,Y,0,X,Y,22);gl.addColorStop(0,rgba(PK,.6));gl.addColorStop(1,rgba(PK,0));l2.fillStyle=gl;l2.beginPath();l2.arc(X,Y,22,0,7);l2.fill();
+ l2.strokeStyle=INK;l2.lineWidth=2;l2.beginPath();l2.moveTo(X-7,Y-7);l2.lineTo(X+7,Y+7);l2.moveTo(X-7,Y+7);l2.lineTo(X+7,Y-7);l2.stroke();l2.fillStyle=PK;l2.beginPath();l2.arc(X,Y,3.5,0,7);l2.fill();
+ l2.font='600 11.5px Inter,sans-serif';l2.fillStyle=LM;l2.fillText('seed released in flight',10,H2-10);
+};
+
+/* lab 3: spectrum */
+const L3=$('#lab3');let [l3,W3,H3]=fit(L3);let p3=0;
+const drawL3=t=>{l3.clearRect(0,0,W3,H3);p3+=.15;const top=H3*.36;
+ l3.strokeStyle=rgba(MU,.8);l3.lineWidth=1.2;l3.beginPath();for(let x=0;x<W3;x+=2){const v=Math.sin(x*.09+p3)*.35+Math.sin(x*.31+p3*1.7)*.2+(Math.sin(x*.05+p3*.3)>.9?Math.sin(x*1.3)*.9:0)+(rnd()-.5)*.25;const y=top/2+8+v*top*.32;x?l3.lineTo(x,y):l3.moveTo(x,y)}l3.stroke();
+ const nb3=small?28:36,bw=W3/nb3,base=H3-22,pk=Math.floor(nb3*.62);
+ for(let i=0;i<nb3;i++){let h=(.12+Math.abs(Math.sin(i*.7+p3*.4))*.18+rnd()*.08);if(i===pk)h=.72+Math.sin(t/300)*.08;if(i===Math.floor(pk/2))h=.42+Math.sin(t/260)*.05;const hh=h*(base-top-12);const c=i===pk?PK:i===Math.floor(pk/2)?rgba(PK,.7):CY;l3.fillStyle=c;l3.fillRect(i*bw+2,base-hh,bw-4,hh);l3.fillStyle=rgba(i===pk?PK:CY,.25);l3.fillRect(i*bw+2,base+2,bw-4,hh*.12)}
+ l3.font='600 11.5px Inter,sans-serif';l3.fillStyle=MU;l3.fillText('bearing vibration',10,16);l3.fillStyle=PK;const lx=Math.min(W3-84,pk*bw-20);l3.fillText('fault peak',lx,top+12);l3.fillStyle=CY;l3.fillText('frequency spectrum',10,H3-6);
+};
+
+[hc,L1,L2,L3].forEach(c=>{vis.set(c,true);vo.observe(c)});
+const ro=new ResizeObserver(()=>{[bx,BW,BH]=fit(bg,1.5);[hx,HW,HH]=fit(hc);[l1,W1,H1]=fit(L1);[l2,W2,H2]=fit(L2);build2();[l3,W3,H3]=fit(L3);if(still)frame(6000)});
+ro.observe(document.body);[hc,L1,L2,L3].forEach(c=>ro.observe(c));
+
+const frame=t=>{vel+=(scrollY-lastY-vel)*.2;lastY=scrollY;cx+=(mx-cx)*.18;cy+=(my-cy)*.18;cur.style.transform=`translate(${cx}px,${cy}px)`;dot.style.transform=`translate(${mx}px,${my}px)`;
+ drawBg(t);if(vis.get(hc))drawHolo(t);if(vis.get(L1))drawL1();if(vis.get(L2))drawL2(t);if(vis.get(L3))drawL3(t)};
+if(still){for(let i=0;i<120;i++)drawL1();frame(6000)}else{const loop=t=>{frame(t);requestAnimationFrame(loop)};requestAnimationFrame(loop)}
+}
 </script>
-
 </body>
 </html>
